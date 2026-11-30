@@ -37,18 +37,97 @@ model Session {
 }
 
 model Member {
+  id                 String   @id @default(uuid())
+  userId             String   @unique
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fullName           String
+  enrollmentNo       String?  @unique
+  phone              String?
+  city               String?
+  chamber            String?
+  practiceArea       String?
+  category           String   @default("Annual Member")
+  specialization     String?
+  yearOfEnrollment   Int?
+  accent             String   @default("blue")
+  initials           String?
+  isPublic           Boolean  @default(true)
+  isActive           Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model OfficeBearer {
   id           String   @id @default(uuid())
-  userId       String   @unique
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   fullName     String
-  enrollmentNo String?  @unique
+  designation  String
+  initials     String
+  accent       String   @default("gold")
+  chamberNo    String?
   phone        String?
-  city         String?
-  chamber      String?
-  practiceArea String?
-  isActive     Boolean  @default(true)
+  email        String?
+  enrollmentNo String?
+  inOfficeSince String
+  term         String
+  photo        String?
+  message      String?  @db.Text
+  sortOrder    Int      @default(0)
+  isPublished  Boolean  @default(false)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+
+  @@index([isPublished, sortOrder])
+}
+
+model Achievement {
+  id            String   @id @default(uuid())
+  category      String
+  title         String
+  titleMr       String?
+  titleHi       String?
+  description   String   @db.Text
+  descriptionMr String?  @db.Text
+  descriptionHi String?  @db.Text
+  image         String?
+  sortOrder     Int      @default(0)
+  isPublished   Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model AboutBlock {
+  id          String   @id @default(uuid())
+  section     String
+  title       String?
+  body        String   @db.Text
+  image       String?
+  amount      String?
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([section, sortOrder])
+}
+
+model SiteSettings {
+  id            String   @id @default(uuid())
+  name          String
+  shortName     String
+  tagline       String
+  description   String   @db.Text
+  established   Int
+  addressLine1  String
+  addressLine2  String
+  state         String
+  country       String
+  phone         String
+  phoneAlt      String?
+  email         String
+  officeHours   Json
+  usefulLinks   Json
+  heroImage     String?
+  updatedAt     DateTime @updatedAt
 }
 
 model MembershipApplication {

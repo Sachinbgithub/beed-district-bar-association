@@ -67,9 +67,9 @@ export function MembersDirectory({ members, labels }: MembersDirectoryProps) {
 
   return (
     <div>
-      <div className="rounded-2xl border border-[var(--border)] bg-white p-4 shadow-[0_1px_3px_rgba(26,39,68,0.06)] sm:p-5">
+      <div className="rounded-2xl border border-border bg-white p-4 shadow-[0_1px_3px_rgba(26,39,68,0.06)] sm:p-5">
         <div className="grid gap-3 lg:grid-cols-[1.2fr_1fr_1fr_auto]">
-          <label className="grid gap-1.5 text-xs font-medium text-[var(--muted)]">
+          <label className="grid gap-1.5 text-xs font-medium text-muted">
             {labels.searchByName}
             <span className="relative">
               <SearchIcon />
@@ -77,27 +77,27 @@ export function MembersDirectory({ members, labels }: MembersDirectoryProps) {
                 value={nameQuery}
                 onChange={(event) => setNameQuery(event.target.value)}
                 placeholder={labels.namePlaceholder}
-                className="w-full rounded-lg border border-[var(--border)] py-2.5 pl-9 pr-3 text-sm text-[var(--navy)] outline-none focus:border-[var(--gold)]"
+                className="w-full rounded-lg border border-border py-2.5 pl-9 pr-3 text-sm text-navy outline-none focus:border-gold"
               />
             </span>
           </label>
 
-          <label className="grid gap-1.5 text-xs font-medium text-[var(--muted)]">
+          <label className="grid gap-1.5 text-xs font-medium text-muted">
             {labels.enrollmentNo}
             <input
               value={enrollmentQuery}
               onChange={(event) => setEnrollmentQuery(event.target.value)}
               placeholder={labels.enrollmentPlaceholder}
-              className="w-full rounded-lg border border-[var(--border)] px-3 py-2.5 text-sm text-[var(--navy)] outline-none focus:border-[var(--gold)]"
+              className="w-full rounded-lg border border-border px-3 py-2.5 text-sm text-navy outline-none focus:border-gold"
             />
           </label>
 
-          <label className="grid gap-1.5 text-xs font-medium text-[var(--muted)]">
+          <label className="grid gap-1.5 text-xs font-medium text-muted">
             {labels.category}
             <select
               value={category}
               onChange={(event) => setCategory(event.target.value as (typeof categoryValues)[number])}
-              className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2.5 text-sm text-[var(--navy)] outline-none focus:border-[var(--gold)]"
+              className="w-full rounded-lg border border-border bg-white px-3 py-2.5 text-sm text-navy outline-none focus:border-gold"
             >
               {categoryValues.map((item) => (
                 <option key={item} value={item}>
@@ -111,7 +111,7 @@ export function MembersDirectory({ members, labels }: MembersDirectoryProps) {
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-white px-4 text-sm text-[var(--navy)] transition hover:border-[var(--gold)] lg:w-auto"
+              className="inline-flex h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-border bg-white px-4 text-sm text-navy transition hover:border-gold lg:w-auto"
               aria-label="Reset filters"
             >
               <ResetIcon />
@@ -121,14 +121,14 @@ export function MembersDirectory({ members, labels }: MembersDirectoryProps) {
         </div>
       </div>
 
-      <p className="mt-5 text-sm text-[var(--muted)]">
+      <p className="mt-5 text-sm text-muted">
         {labels.showingMembers
           .replaceAll("{shown}", String(filtered.length))
           .replaceAll("{total}", String(members.length))}
       </p>
 
       {filtered.length === 0 ? (
-        <p className="mt-8 text-[var(--muted)]">{labels.noMembers}</p>
+        <p className="mt-8 text-muted">{labels.noMembers}</p>
       ) : (
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((member) => (
@@ -143,7 +143,7 @@ export function MembersDirectory({ members, labels }: MembersDirectoryProps) {
 function SearchIcon() {
   return (
     <svg
-      className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted)]"
+      className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted"
       width="15"
       height="15"
       viewBox="0 0 24 24"

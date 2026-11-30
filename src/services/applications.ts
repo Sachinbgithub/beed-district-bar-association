@@ -79,6 +79,10 @@ export async function approveApplication(id: string) {
         phone: application.phone,
         chamber: application.chamber,
         practiceArea: application.practiceArea,
+        category: "Annual Member",
+        specialization: application.practiceArea,
+        yearOfEnrollment: new Date().getFullYear(),
+        isPublic: true,
         isActive: true,
       },
     });

@@ -1,36 +1,89 @@
 "use client";
 
 import { useActionState } from "react";
-import { createBlogAction, type ActionState } from "@/app/actions/admin";
-import { fieldClass, primaryButtonClass } from "@/components/admin/admin-ui";
+import {
+  createBlogAction,
+  updateBlogAction,
+  type ActionState,
+} from "@/app/actions/admin";
+import {
+  FieldLabel,
+  adminCheckClass,
+  adminFormActionsClass,
+  adminFormClass,
+  adminFormGridClass,
+  adminFormSpanFull,
+  fieldClass,
+  primaryButtonClass,
+} from "@/components/admin/admin-ui";
 
 const initial: ActionState = {};
 
-export function BlogForm() {
-  const [state, action, pending] = useActionState(createBlogAction, initial);
+export type BlogFormDefaults = {
+  id: string;
+  title: string;
+  body: string;
+  isPublished?: boolean;
+};
+
+export function BlogForm({ defaults }: { defaults?: BlogFormDefaults }) {
+  const actionFn = defaults?.id ? updateBlogAction : createBlogAction;
+  const [state, action, pending] = useActionState(actionFn, initial);
+  const editing = Boolean(defaults?.id);
 
   return (
-    <form action={action} className="max-w-2xl border border-[var(--border)] bg-white">
-      <div className="border-b border-[var(--border)] px-4 py-3 sm:px-5">
-        <h2 className="font-serif text-lg text-[var(--navy)]">Write post</h2>
-      </div>
-      <div className="grid gap-4 p-4 sm:p-5">
-        <input name="title" placeholder="Title" required className={fieldClass} />
-        <textarea
-          name="body"
-          placeholder="Body"
-          required
-          className={`${fieldClass} min-h-40`}
-        />
-        <label className="flex min-h-11 items-center gap-3 text-sm text-[var(--navy)]">
-          <input type="checkbox" name="publish" className="size-4" />
-          Publish now and email active members
-        </label>
-        {state.error ? <p className="text-sm text-[#6b2d22]">{state.error}</p> : null}
-        {state.success ? <p className="text-sm text-[#1c4532]">{state.success}</p> : null}
-        <button type="submit" disabled={pending} className={primaryButtonClass}>
-          {pending ? "Saving…" : "Save post"}
-        </button>
+    <form key={defaults?.id ?? "create"} action={action} className={adminFormClass}>
+      {editing ? <input type="hidden" name="id" value={defaults!.id} /> : null}
+
+      <div className={adminFormGridClass}>
+        <div className={`grid gap-1.5 ${adminFormSpanFull}`}>
+          <FieldLabel htmlFor="blog-title">Title</FieldLabel>
+          <input
+            id="blog-title"
+            name="title"
+            placeholder="Post title"
+            required
+            defaultValue={defaults?.title}
+            className={fieldClass}
+          />
+        </div>
+
+        <div className={`grid gap-1.5 ${adminFormSpanFull}`}>
+          <FieldLabel htmlFor="blog-body">Body</FieldLabel>
+          <textarea
+            id="blog-body"
+            name="body"
+            placeholder="Write the full post…"
+            required
+            defaultValue={defaults?.body}
+            className={`${fieldClass} min-h-52`}
+          />
+        </div>
+
+        <div className={adminFormSpanFull}>
+          <label className={adminCheckClass}>
+            <input
+              type="checkbox"
+              name="publish"
+              defaultChecked={defaults?.isPublished}
+              className="size-4 accent-navy"
+            />
+            Publish now and email active members
+          </label>
+        </div>
+
+        {state.error ? (
+          <p className={`text-sm text-[#6b2d22] ${adminFormSpanFull}`}>{state.error}</p>
+        ) : null}
+        {state.success ? (
+          <p className={`text-sm text-[#1c4532] ${adminFormSpanFull}`}>{state.success}</p>
+        ) : null}
+
+        <div className={adminFormActionsClass}>
+          <button type="submit" disabled={pending} className={primaryButtonClass}>
+            {pending ? "Saving…" : editing ? "Update post" : "Save post"}
+          </button>
+        </div>
       </div>
     </form>
   );

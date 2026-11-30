@@ -115,6 +115,37 @@ export async function publishPost(id: string) {
   });
 }
 
+export async function getAdminPostById(id: string) {
+  return db.blogPost.findUnique({ where: { id } });
+}
+
+export async function updatePost(
+  id: string,
+  data: {
+    title?: string;
+    body?: string;
+    slug?: string;
+    isPublished?: boolean;
+    publishedAt?: Date | null;
+  },
+) {
+  return db.blogPost.update({
+    where: { id },
+    data,
+  });
+}
+
+export async function unpublishPost(id: string) {
+  return db.blogPost.update({
+    where: { id },
+    data: { isPublished: false, publishedAt: null },
+  });
+}
+
+export async function deletePost(id: string) {
+  return db.blogPost.delete({ where: { id } });
+}
+
 export async function toggleLike(postId: string, userId: string) {
   const existing = await db.blogLike.findUnique({
     where: { postId_userId: { postId, userId } },

@@ -10,9 +10,9 @@ export default async function MembersPage() {
 
   return (
     <>
-      <section className="bg-[var(--navy-deep)] text-white">
+      <section className="bg-navy-deep text-white">
         <Container className="py-12 sm:py-14">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold)]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
             {dict.copy.membersEyebrow}
           </p>
           <h1 className="mt-3 font-serif text-4xl font-bold tracking-tight sm:text-5xl">

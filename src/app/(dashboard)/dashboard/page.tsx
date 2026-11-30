@@ -21,8 +21,8 @@ export default async function DashboardPage() {
       <div className="grid gap-4 sm:grid-cols-2">
         {widgets.map((item) => (
           <Card key={item.title}>
-            <h2 className="font-medium text-[var(--navy)]">{item.title}</h2>
-            <p className="mt-2 text-sm text-[var(--navy)]/70">{item.text}</p>
+            <h2 className="font-medium text-navy">{item.title}</h2>
+            <p className="mt-2 text-sm text-navy/70">{item.text}</p>
           </Card>
         ))}
       </div>

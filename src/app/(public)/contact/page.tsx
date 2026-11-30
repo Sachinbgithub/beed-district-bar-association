@@ -1,114 +1,120 @@
+import { ContactForm } from "@/components/features/contact/contact-form";
 import { Container } from "@/components/layout/container";
 import { Card } from "@/components/ui/card";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { siteConfig } from "@/config/site";
+import { getDictionary } from "@/i18n/dictionaries";
+import { getLocale } from "@/lib/locale";
+import { getSiteSettings } from "@/services/site-settings";
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const [site, locale] = await Promise.all([getSiteSettings(), getLocale()]);
+  const dict = getDictionary(locale);
+
   return (
     <Container className="py-10">
-      <SectionHeading
-        title="Contact"
-        description="Beed District Bar Association office at the District & Sessions Court Complex."
-      />
+      <SectionHeading title={dict.copy.contactTitle} description={dict.copy.contactDescription} />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
-          <h2 className="text-lg font-medium text-[var(--navy)]">Office</h2>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--navy)]/75">
-            {siteConfig.name}
+          <h2 className="font-serif text-lg font-bold text-navy">{dict.copy.contactOffice}</h2>
+          <div className="mt-2 h-0.5 w-10 bg-gold" />
+          <p className="mt-4 text-sm leading-relaxed text-muted">
+            {site.name}
             <br />
-            {siteConfig.address.line1}
+            {site.address.line1}
             <br />
-            {siteConfig.address.line2}
+            {site.address.line2}
             <br />
-            {siteConfig.address.state}, {siteConfig.address.country}
+            {site.address.state}, {site.address.country}
           </p>
-          <dl className="mt-6 space-y-3 text-sm">
+          <dl className="mt-6 space-y-4 text-sm">
             <div>
-              <dt className="text-[var(--navy)]/55">Phone</dt>
-              <dd className="text-[var(--navy)]">
-                {siteConfig.phone}
-                <br />
-                {siteConfig.phoneAlt}
+              <dt className="text-muted">{dict.copy.contactPhone}</dt>
+              <dd className="mt-1 font-medium text-navy">
+                <a href={`tel:${site.phone.replace(/\s+/g, "")}`} className="hover:underline">
+                  {site.phone}
+                </a>
+                {site.phoneAlt ? (
+                  <>
+                    <br />
+                    <a href={`tel:${site.phoneAlt.replace(/\s+/g, "")}`} className="hover:underline">
+                      {site.phoneAlt}
+                    </a>
+                  </>
+                ) : null}
               </dd>
             </div>
             <div>
-              <dt className="text-[var(--navy)]/55">Email</dt>
-              <dd className="text-[var(--navy)]">{siteConfig.email}</dd>
+              <dt className="text-muted">{dict.copy.contactEmail}</dt>
+              <dd className="mt-1 font-medium text-navy">
+                <a href={`mailto:${site.email}`} className="hover:underline">
+                  {site.email}
+                </a>
+              </dd>
             </div>
           </dl>
-          <h3 className="mt-6 font-medium text-[var(--navy)]">Office hours</h3>
-          <ul className="mt-2 space-y-1 text-sm text-[var(--navy)]/75">
-            {siteConfig.officeHours.map((row) => (
-              <li key={row.days} className="flex justify-between gap-4">
-                <span>{row.days}</span>
-                <span>{row.hours}</span>
-              </li>
-            ))}
-          </ul>
+          {site.officeHours.length > 0 ? (
+            <>
+              <h3 className="mt-6 font-medium text-navy">{dict.copy.contactHours}</h3>
+              <ul className="mt-2 space-y-1.5 text-sm text-muted">
+                {site.officeHours.map((row) => (
+                  <li key={row.days} className="flex justify-between gap-4">
+                    <span>{row.days}</span>
+                    <span className="shrink-0 text-navy">{row.hours}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
         </Card>
 
         <Card>
-          <h2 className="text-lg font-medium text-[var(--navy)]">Enquiry form</h2>
-          <p className="mt-1 text-sm text-[var(--navy)]/65">
-            UI only for now — submissions will save to the database later.
-          </p>
-          <form className="mt-6 grid gap-4">
-            <label className="grid gap-1 text-sm">
-              Full name
-              <input className="rounded-md border border-black/15 px-3 py-2" name="name" />
-            </label>
-            <label className="grid gap-1 text-sm">
-              Email
-              <input className="rounded-md border border-black/15 px-3 py-2" name="email" type="email" />
-            </label>
-            <label className="grid gap-1 text-sm">
-              Phone
-              <input className="rounded-md border border-black/15 px-3 py-2" name="phone" />
-            </label>
-            <label className="grid gap-1 text-sm">
-              Subject
-              <select className="rounded-md border border-black/15 px-3 py-2" name="subject" defaultValue="">
-                <option value="" disabled>
-                  Select subject
-                </option>
-                <option>Membership enquiry</option>
-                <option>ID card / parking sticker</option>
-                <option>Welfare / medical claim</option>
-                <option>Event registration</option>
-                <option>General</option>
-              </select>
-            </label>
-            <label className="grid gap-1 text-sm">
-              Message
-              <textarea className="min-h-28 rounded-md border border-black/15 px-3 py-2" name="message" />
-            </label>
-            <button
-              type="button"
-              className="w-fit rounded-md bg-[var(--navy)] px-4 py-2 text-sm text-white"
-            >
-              Send enquiry
-            </button>
-          </form>
+          <h2 className="font-serif text-lg font-bold text-navy">{dict.copy.contactEnquiry}</h2>
+          <div className="mt-2 h-0.5 w-10 bg-gold" />
+          <p className="mt-3 text-sm text-muted">{dict.copy.contactEnquiryHint}</p>
+          <ContactForm
+            labels={{
+              fullName: dict.copy.contactFullName,
+              email: dict.copy.contactEmail,
+              phone: dict.copy.contactPhone,
+              subject: dict.copy.contactSubject,
+              message: dict.copy.contactMessage,
+              selectSubject: dict.copy.contactSelectSubject,
+              send: dict.copy.contactSend,
+              sending: dict.copy.contactSending,
+              subjects: {
+                membership: dict.copy.contactSubjectMembership,
+                idCard: dict.copy.contactSubjectIdCard,
+                welfare: dict.copy.contactSubjectWelfare,
+                event: dict.copy.contactSubjectEvent,
+                general: dict.copy.contactSubjectGeneral,
+              },
+            }}
+          />
         </Card>
       </div>
 
-      <section className="mt-10">
-        <h2 className="text-lg font-medium text-[var(--navy)]">Useful links</h2>
-        <div className="mt-4 flex flex-wrap gap-3">
-          {siteConfig.usefulLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-md border border-black/10 bg-white px-3 py-2 text-sm text-[var(--navy)] hover:border-[var(--gold)]"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-      </section>
+      {site.usefulLinks.length > 0 ? (
+        <section className="mt-10">
+          <h2 className="font-serif text-lg font-bold text-navy">
+            {dict.copy.contactUsefulLinks}
+          </h2>
+          <div className="mt-2 h-0.5 w-10 bg-gold" />
+          <div className="mt-4 flex flex-wrap gap-3">
+            {site.usefulLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-md border border-border bg-white px-3 py-2 text-sm text-navy transition hover:border-gold"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </section>
+      ) : null}
     </Container>
   );
 }

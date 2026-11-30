@@ -17,7 +17,7 @@ export default async function DashboardLayout({
 
   return (
     <div className="flex flex-1">
-      <aside className="w-56 border-r border-black/10 bg-[var(--navy)] p-4 text-white">
+      <aside className="w-56 border-r border-black/10 bg-navy p-4 text-white">
         <p className="mb-1 text-sm font-semibold">Member area</p>
         <p className="mb-6 text-xs text-white/65">{user.email}</p>
         <nav className="grid gap-2 text-sm">
@@ -28,7 +28,7 @@ export default async function DashboardLayout({
           ))}
         </nav>
         <form action={logoutAction} className="mt-8">
-          <button type="submit" className="text-sm text-[var(--gold-soft)] hover:underline">
+          <button type="submit" className="text-sm text-gold-soft hover:underline">
             Sign out
           </button>
         </form>

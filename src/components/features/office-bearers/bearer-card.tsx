@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { OfficeBearer } from "@/types";
 
 const accents: Record<
@@ -31,23 +32,41 @@ const accents: Record<
   },
 };
 
+function resolveAccent(value: string): OfficeBearer["accent"] {
+  if (value in accents) return value as OfficeBearer["accent"];
+  if (value === "navy") return "blue";
+  return "gold";
+}
+
 export function BearerCard({ person }: { person: OfficeBearer }) {
-  const colors = accents[person.accent];
+  const colors = accents[resolveAccent(person.accent)];
 
   return (
-    <article className="flex h-full flex-col items-center rounded-2xl border border-[var(--border)] bg-white px-4 py-6 text-center shadow-[0_1px_3px_rgba(26,39,68,0.06)]">
-      <div
-        className={`flex h-16 w-16 items-center justify-center rounded-full text-lg font-bold ${colors.avatar}`}
-      >
-        {person.initials}
-      </div>
-      <h3 className="mt-4 font-serif text-base font-bold text-[var(--navy)]">{person.fullName}</h3>
+    <article className="flex h-full flex-col items-center rounded-2xl border border-border bg-white px-4 py-6 text-center shadow-[0_1px_3px_rgba(26,39,68,0.06)]">
+      {person.photo ? (
+        <div className="relative h-16 w-16 overflow-hidden rounded-full">
+          <Image
+            src={person.photo}
+            alt={person.fullName}
+            fill
+            className="object-cover"
+            sizes="64px"
+          />
+        </div>
+      ) : (
+        <div
+          className={`flex h-16 w-16 items-center justify-center rounded-full text-lg font-bold ${colors.avatar}`}
+        >
+          {person.initials}
+        </div>
+      )}
+      <h3 className="mt-4 font-serif text-base font-bold text-navy">{person.fullName}</h3>
       <span className={`mt-2 rounded-full px-3 py-1 text-xs font-medium ${colors.badge}`}>
         {person.designation}
       </span>
 
       {person.phone || person.email ? (
-        <div className="mt-4 w-full space-y-2 text-left text-sm text-[var(--muted)]">
+        <div className="mt-4 w-full space-y-2 text-left text-sm text-muted">
           {person.phone ? (
             <p className="flex flex-wrap items-center gap-2">
               <PhoneIcon />
@@ -64,11 +83,11 @@ export function BearerCard({ person }: { person: OfficeBearer }) {
       ) : null}
 
       {person.enrollmentNo ? (
-        <p className="mt-4 w-full border-t border-[var(--border)] pt-3 text-left text-xs text-[var(--muted)]">
+        <p className="mt-4 w-full border-t border-border pt-3 text-left text-xs text-muted">
           Enrl. No. {person.enrollmentNo}
         </p>
       ) : null}
-      <p className="mt-2 w-full text-left text-xs text-[var(--muted)]">
+      <p className="mt-2 w-full text-left text-xs text-muted">
         In office since {person.inOfficeSince}
       </p>
     </article>

@@ -92,3 +92,36 @@ export async function publishNotice(id: string) {
     data: { isPublished: true, publishedAt: new Date() },
   });
 }
+
+export async function getNoticeById(id: string) {
+  const row = await db.notice.findUnique({ where: { id } });
+  return row ? mapNotice(row) : null;
+}
+
+export async function updateNotice(
+  id: string,
+  data: {
+    title?: string;
+    body?: string;
+    category?: string;
+    pdfFileName?: string | null;
+    isPublished?: boolean;
+    publishedAt?: Date | null;
+  },
+) {
+  return db.notice.update({
+    where: { id },
+    data,
+  });
+}
+
+export async function unpublishNotice(id: string) {
+  return db.notice.update({
+    where: { id },
+    data: { isPublished: false },
+  });
+}
+
+export async function deleteNotice(id: string) {
+  return db.notice.delete({ where: { id } });
+}

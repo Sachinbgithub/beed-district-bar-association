@@ -106,3 +106,40 @@ export async function publishEvent(id: string) {
     data: { isPublished: true },
   });
 }
+
+export async function getEventById(id: string) {
+  const row = await db.event.findUnique({ where: { id } });
+  return row ? mapEvent(row) : null;
+}
+
+export async function updateEvent(
+  id: string,
+  data: {
+    title?: string;
+    description?: string;
+    venue?: string;
+    startsAt?: Date;
+    endsAt?: Date | null;
+    category?: string;
+    image?: string | null;
+    isPublished?: boolean;
+  },
+) {
+  return db.event.update({
+    where: { id },
+    data: {
+      ...data,
+    },
+  });
+}
+
+export async function unpublishEvent(id: string) {
+  return db.event.update({
+    where: { id },
+    data: { isPublished: false },
+  });
+}
+
+export async function deleteEvent(id: string) {
+  return db.event.delete({ where: { id } });
+}

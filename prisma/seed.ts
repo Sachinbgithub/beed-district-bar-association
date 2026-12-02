@@ -1,6 +1,13 @@
 import { PrismaClient } from "@prisma/client";
+import { officeBearers, presidentMessage } from "../src/data/office-bearers";
+import { achievements } from "../src/data/achievements";
+import { aboutContent } from "../src/data/about";
+import { siteConfig } from "../src/config/site";
+import { members as demoMembers } from "../src/data/members";
 
 const db = new PrismaClient();
+
+const SITE_SETTINGS_ID = "bdba-site-primary";
 
 async function main() {
   const company = await db.user.upsert({
@@ -32,7 +39,7 @@ async function main() {
           description:
             "Free legal advice camp coordinated with the District Legal Services Authority for villagers of Shirur Kasar and adjoining areas.",
           venue: "Shirur Kasar, Beed",
-          startsAt: new Date("2026-11-07T10:00:00+05:30"),
+          startsAt: new Date("2026-12-12T10:00:00+05:30"),
           category: "Welfare",
           image: "/images/gallery/plantation.jpg",
           isPublished: true,
@@ -43,7 +50,7 @@ async function main() {
           description:
             "Flagship lecture by a senior High Court advocate on constitutional values, followed by gold medal felicitation of outstanding juniors.",
           venue: "District Court Hall, Beed",
-          startsAt: new Date("2026-11-14T16:00:00+05:30"),
+          startsAt: new Date("2026-12-20T16:00:00+05:30"),
           category: "Seminar",
           image: "/images/gallery/seminar.jpg",
           isPublished: true,
@@ -54,7 +61,7 @@ async function main() {
           description:
             "Four-team knockout tournament between chambers of the District Court. Registration at the Association office till 30 October.",
           venue: "Beed Municipal Ground",
-          startsAt: new Date("2026-11-22T16:30:00+05:30"),
+          startsAt: new Date("2027-01-10T16:30:00+05:30"),
           category: "Sports",
           image: "/images/gallery/cricket.jpg",
           isPublished: true,
@@ -84,6 +91,27 @@ async function main() {
         },
       ],
     });
+  }
+
+  // Keep home "Upcoming Events" useful for demos when all dates have passed.
+  const now = new Date();
+  const upcomingCount = await db.event.count({
+    where: { isPublished: true, startsAt: { gte: now } },
+  });
+  if (upcomingCount === 0) {
+    const pastPublished = await db.event.findMany({
+      where: { isPublished: true },
+      orderBy: { startsAt: "desc" },
+      take: 3,
+    });
+    for (let i = 0; i < pastPublished.length; i++) {
+      await db.event.update({
+        where: { id: pastPublished[i].id },
+        data: {
+          startsAt: new Date(now.getTime() + (i + 1) * 7 * 24 * 60 * 60 * 1000),
+        },
+      });
+    }
   }
 
   const noticeCount = await db.notice.count();
@@ -234,6 +262,197 @@ async function main() {
         authorId: company.id,
       },
     });
+  }
+
+  const bearerCount = await db.officeBearer.count();
+  if (bearerCount === 0) {
+    await db.officeBearer.createMany({
+      data: officeBearers.map((bearer, index) => ({
+        fullName: bearer.fullName,
+        designation: bearer.designation,
+        initials: bearer.initials,
+        accent: bearer.accent,
+        chamberNo: bearer.chamberNo ?? null,
+        phone: bearer.phone ?? null,
+        email: bearer.email ?? null,
+        enrollmentNo: bearer.enrollmentNo ?? null,
+        inOfficeSince: bearer.inOfficeSince,
+        term: bearer.term,
+        message:
+          bearer.designation === "President" ? presidentMessage.body : null,
+        sortOrder: index + 1,
+        isPublished: true,
+      })),
+    });
+  }
+
+  const achievementCount = await db.achievement.count();
+  if (achievementCount === 0) {
+    await db.achievement.createMany({
+      data: achievements.map((item, index) => ({
+        category: item.category,
+        title: item.title,
+        description: item.description,
+        sortOrder: index + 1,
+        isPublished: true,
+      })),
+    });
+  } else {
+    // Strip leftover demo labels from older seeds.
+    for (const item of achievements) {
+      await db.achievement.updateMany({
+        where: { title: item.title },
+        data: { description: item.description },
+      });
+    }
+  }
+
+  const aboutCount = await db.aboutBlock.count();
+  if (aboutCount === 0) {
+    const aboutRows: {
+      section: string;
+      title: string | null;
+      body: string;
+      image: string | null;
+      amount: string | null;
+      sortOrder: number;
+      isPublished: boolean;
+    }[] = [];
+
+    aboutContent.history.forEach((body, i) => {
+      aboutRows.push({
+        section: "history",
+        title: null,
+        body,
+        image: null,
+        amount: null,
+        sortOrder: i,
+        isPublished: true,
+      });
+    });
+
+    aboutContent.objectives.forEach((body, i) => {
+      aboutRows.push({
+        section: "objective",
+        title: null,
+        body,
+        image: null,
+        amount: null,
+        sortOrder: i,
+        isPublished: true,
+      });
+    });
+
+    aboutContent.facilities.forEach((facility, i) => {
+      aboutRows.push({
+        section: "facility",
+        title: facility.title,
+        body: facility.text,
+        image: "image" in facility ? facility.image ?? null : null,
+        amount: null,
+        sortOrder: i,
+        isPublished: true,
+      });
+    });
+
+    aboutRows.push({
+      section: "membership_eligibility",
+      title: null,
+      body: aboutContent.membership.eligibility,
+      image: null,
+      amount: null,
+      sortOrder: 0,
+      isPublished: true,
+    });
+
+    aboutContent.membership.requirements.forEach((body, i) => {
+      aboutRows.push({
+        section: "membership_requirement",
+        title: null,
+        body,
+        image: null,
+        amount: null,
+        sortOrder: i,
+        isPublished: true,
+      });
+    });
+
+    aboutContent.membership.fees.forEach((fee, i) => {
+      aboutRows.push({
+        section: "membership_fee",
+        title: fee.label,
+        body: fee.label,
+        image: null,
+        amount: fee.amount,
+        sortOrder: i,
+        isPublished: true,
+      });
+    });
+
+    await db.aboutBlock.createMany({ data: aboutRows });
+  }
+
+  await db.siteSettings.upsert({
+    where: { id: SITE_SETTINGS_ID },
+    update: {},
+    create: {
+      id: SITE_SETTINGS_ID,
+      name: siteConfig.name,
+      shortName: siteConfig.shortName,
+      tagline: siteConfig.tagline,
+      description: siteConfig.description,
+      established: siteConfig.established,
+      addressLine1: siteConfig.address.line1,
+      addressLine2: siteConfig.address.line2,
+      state: siteConfig.address.state,
+      country: siteConfig.address.country,
+      phone: siteConfig.phone,
+      phoneAlt: siteConfig.phoneAlt,
+      email: siteConfig.email,
+      officeHours: siteConfig.officeHours,
+      usefulLinks: siteConfig.usefulLinks,
+      heroImage: "/images/hero/district-court.jpg",
+    },
+  });
+
+  const publicMemberCount = await db.member.count({
+    where: { isPublic: true, isActive: true },
+  });
+  if (publicMemberCount === 0) {
+    for (const demo of demoMembers.slice(0, 8)) {
+      const email = demo.email ?? `demo-${demo.id}@beedbar.local`;
+      const existingUser = await db.user.findUnique({ where: { email } });
+      if (existingUser) {
+        continue;
+      }
+
+      const user = await db.user.create({
+        data: {
+          email,
+          password: "member123",
+          role: "MEMBER",
+        },
+      });
+
+      await db.member.create({
+        data: {
+          userId: user.id,
+          fullName: demo.fullName,
+          enrollmentNo: demo.enrollmentNo,
+          phone: demo.phone ?? null,
+          city: demo.city ?? null,
+          chamber: demo.chamberNo ?? null,
+          practiceArea: demo.specialization,
+          category: demo.category,
+          specialization: demo.specialization,
+          yearOfEnrollment: demo.yearOfEnrollment,
+          accent: demo.accent,
+          initials: demo.initials,
+          isPublic: true,
+          isActive: demo.isActive,
+        },
+      });
+    }
   }
 
   console.log("Seed complete.");

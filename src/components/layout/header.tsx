@@ -2,8 +2,8 @@ import Link from "next/link";
 import { logoutAction } from "@/app/actions/auth";
 import { LocaleSwitcher } from "@/components/i18n/locale-switcher";
 import { AccountMenu } from "@/components/layout/account-menu";
-import { siteConfig } from "@/config/site";
 import { moreNav, primaryNav } from "@/constants/navigation";
+import { getSiteSettings } from "@/services/site-settings";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getSessionUser, isStaffRole } from "@/lib/auth";
 import { getLocale } from "@/lib/locale";
@@ -13,19 +13,20 @@ export async function Header() {
   const locale = await getLocale();
   const dict = getDictionary(locale);
   const user = await getSessionUser();
+  const siteConfig = await getSiteSettings();
 
   return (
-    <header className="border-b border-[var(--gold)]/70 bg-[var(--navy-deep)] text-white">
+    <header className="border-b border-gold/70 bg-navy-deep text-white">
       <Container className="flex h-[4.25rem] items-center justify-between gap-4">
         <Link href="/" className="flex min-w-0 items-center gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--gold)] bg-[var(--gold)]/10 text-[var(--gold)]">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold bg-gold/10 text-gold">
             <ScalesIcon />
           </span>
           <span className="min-w-0">
             <span className="block truncate font-serif text-sm font-bold leading-tight tracking-wide min-[400px]:text-base min-[980px]:text-lg">
               {siteConfig.name}
             </span>
-            <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--gold)]">
+            <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.16em] text-gold">
               District Court, Beed
             </span>
           </span>
@@ -50,7 +51,7 @@ export async function Header() {
               {dict.nav.more}
               <ChevronIcon />
             </button>
-            <div className="invisible absolute right-0 top-full z-50 mt-2 min-w-44 rounded-lg border border-white/10 bg-[var(--navy-deep)] py-2 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+            <div className="invisible absolute right-0 top-full z-50 mt-2 min-w-44 rounded-lg border border-white/10 bg-navy-deep py-2 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
               {moreNav.map((item) => (
                 <Link
                   key={`${item.href}-${item.labelKey}`}
@@ -86,7 +87,7 @@ export async function Header() {
                 <form action={logoutAction}>
                   <button
                     type="submit"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[var(--gold)] px-3.5 py-2 text-sm font-semibold text-[var(--navy-deep)]"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-md bg-gold px-3.5 py-2 text-sm font-semibold text-navy-deep"
                   >
                     {dict.nav.logout}
                   </button>
@@ -107,7 +108,7 @@ export async function Header() {
                 <LocaleSwitcher locale={locale} />
                 <Link
                   href="/login"
-                  className="inline-flex shrink-0 items-center gap-2 rounded-md bg-[var(--gold)] px-3.5 py-2 text-sm font-semibold text-[var(--navy-deep)] transition hover:brightness-105"
+                  className="inline-flex shrink-0 items-center gap-2 rounded-md bg-gold px-3.5 py-2 text-sm font-semibold text-navy-deep transition hover:brightness-105"
                 >
                   <LoginIcon />
                   {dict.nav.login}

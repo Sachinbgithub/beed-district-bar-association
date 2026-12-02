@@ -66,3 +66,42 @@ export async function createGalleryImage(data: {
     },
   });
 }
+
+export async function getGalleryById(id: string) {
+  return db.galleryImage.findUnique({ where: { id } });
+}
+
+export async function updateGalleryImage(
+  id: string,
+  data: {
+    title?: string;
+    caption?: string | null;
+    category?: string;
+    src?: string;
+    sortOrder?: number;
+    isPublished?: boolean;
+  },
+) {
+  return db.galleryImage.update({
+    where: { id },
+    data,
+  });
+}
+
+export async function publishGalleryImage(id: string) {
+  return db.galleryImage.update({
+    where: { id },
+    data: { isPublished: true },
+  });
+}
+
+export async function unpublishGalleryImage(id: string) {
+  return db.galleryImage.update({
+    where: { id },
+    data: { isPublished: false },
+  });
+}
+
+export async function deleteGalleryImage(id: string) {
+  return db.galleryImage.delete({ where: { id } });
+}

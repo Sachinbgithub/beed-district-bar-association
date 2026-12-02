@@ -29,7 +29,7 @@ export default async function MemberProfilePage({ params }: PageProps) {
 
   return (
     <>
-      <section className="bg-[var(--navy-deep)] text-white">
+      <section className="bg-navy-deep text-white">
         <Container className="py-12 sm:py-14">
           <Link href="/members" className="text-sm text-white/70 hover:text-white">
             ← Back to directory
@@ -41,7 +41,7 @@ export default async function MemberProfilePage({ params }: PageProps) {
               {member.initials}
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold)]">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
                 Member profile
               </p>
               <h1 className="mt-2 font-serif text-3xl font-bold sm:text-4xl">{member.fullName}</h1>
@@ -53,57 +53,56 @@ export default async function MemberProfilePage({ params }: PageProps) {
 
       <Container className="py-10">
         <div className="grid gap-6 lg:grid-cols-3">
-          <div className="rounded-2xl border border-[var(--border)] bg-white p-6 shadow-sm lg:col-span-2">
-            <h2 className="font-serif text-xl font-bold text-[var(--navy)]">Practice</h2>
-            <div className="mt-2 h-0.5 w-12 bg-[var(--gold)]" />
+          <div className="rounded-2xl border border-border bg-white p-6 shadow-sm lg:col-span-2">
+            <h2 className="font-serif text-xl font-bold text-navy">Practice</h2>
+            <div className="mt-2 h-0.5 w-12 bg-gold" />
             <dl className="mt-6 grid gap-4 sm:grid-cols-2 text-sm">
               <div>
-                <dt className="text-[var(--muted)]">Category</dt>
-                <dd className="mt-1 font-medium text-[var(--navy)]">{member.category}</dd>
+                <dt className="text-muted">Category</dt>
+                <dd className="mt-1 font-medium text-navy">{member.category}</dd>
               </div>
               <div>
-                <dt className="text-[var(--muted)]">Specialization</dt>
-                <dd className="mt-1 font-medium text-[var(--navy)]">{member.specialization}</dd>
+                <dt className="text-muted">Specialization</dt>
+                <dd className="mt-1 font-medium text-navy">{member.specialization}</dd>
               </div>
               <div>
-                <dt className="text-[var(--muted)]">Chamber</dt>
-                <dd className="mt-1 font-medium text-[var(--navy)]">
+                <dt className="text-muted">Chamber</dt>
+                <dd className="mt-1 font-medium text-navy">
                   {member.chamberNo ? `Chamber ${member.chamberNo}` : "—"}
                 </dd>
               </div>
               <div>
-                <dt className="text-[var(--muted)]">Since</dt>
-                <dd className="mt-1 font-medium text-[var(--navy)]">{member.yearOfEnrollment}</dd>
+                <dt className="text-muted">Since</dt>
+                <dd className="mt-1 font-medium text-navy">
+                  {member.yearOfEnrollment > 0 ? member.yearOfEnrollment : "—"}
+                </dd>
               </div>
               <div className="sm:col-span-2">
-                <dt className="text-[var(--muted)]">Practice areas</dt>
-                <dd className="mt-1 font-medium text-[var(--navy)]">
+                <dt className="text-muted">Practice areas</dt>
+                <dd className="mt-1 font-medium text-navy">
                   {member.practiceAreas?.join(" · ") ?? "—"}
                 </dd>
               </div>
             </dl>
           </div>
 
-          <div className="rounded-2xl border border-[var(--border)] bg-white p-6 shadow-sm">
-            <h2 className="font-serif text-xl font-bold text-[var(--navy)]">Contact</h2>
-            <div className="mt-2 h-0.5 w-12 bg-[var(--gold)]" />
+          <div className="rounded-2xl border border-border bg-white p-6 shadow-sm">
+            <h2 className="font-serif text-xl font-bold text-navy">Contact</h2>
+            <div className="mt-2 h-0.5 w-12 bg-gold" />
             <dl className="mt-6 space-y-4 text-sm">
               <div>
-                <dt className="text-[var(--muted)]">Phone</dt>
-                <dd className="mt-1 font-medium text-[var(--navy)]">{member.phone ?? "—"}</dd>
+                <dt className="text-muted">Phone</dt>
+                <dd className="mt-1 font-medium text-navy">{member.phone ?? "—"}</dd>
               </div>
               <div>
-                <dt className="text-[var(--muted)]">Email</dt>
-                <dd className="mt-1 font-medium text-[var(--navy)]">{member.email ?? "—"}</dd>
+                <dt className="text-muted">Email</dt>
+                <dd className="mt-1 font-medium text-navy">{member.email ?? "—"}</dd>
               </div>
               <div>
-                <dt className="text-[var(--muted)]">City</dt>
-                <dd className="mt-1 font-medium text-[var(--navy)]">{member.city ?? "Beed"}</dd>
+                <dt className="text-muted">City</dt>
+                <dd className="mt-1 font-medium text-navy">{member.city ?? "Beed"}</dd>
               </div>
             </dl>
-            <p className="mt-6 text-xs text-[var(--muted)]">
-              Demo profile — replace with verified member records later.
-            </p>
           </div>
         </div>
       </Container>

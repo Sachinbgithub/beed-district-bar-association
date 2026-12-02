@@ -21,16 +21,16 @@ export function SectionHeader({
   return (
     <div className={cn("mb-8 flex flex-wrap items-end justify-between gap-4", className)}>
       <div>
-        <h2 className="font-serif text-3xl font-bold text-[var(--navy)] sm:text-[2rem]">
+        <h2 className="font-serif text-3xl font-bold text-navy sm:text-[2rem]">
           {title}
         </h2>
-        <div className="mt-2 h-0.5 w-16 bg-[var(--gold)]" />
-        {subtitle ? <p className="mt-3 text-sm text-[var(--muted)]">{subtitle}</p> : null}
+        <div className="mt-2 h-0.5 w-16 bg-gold" />
+        {subtitle ? <p className="mt-3 text-sm text-muted">{subtitle}</p> : null}
       </div>
       {href ? (
         <Link
           href={href}
-          className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-white px-4 py-2 text-sm text-[var(--navy)] transition hover:border-[var(--gold)]"
+          className="inline-flex items-center gap-2 rounded-lg border border-border bg-white px-4 py-2 text-sm text-navy transition hover:border-gold"
         >
           {actionIcon}
           {actionLabel}

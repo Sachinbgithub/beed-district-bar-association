@@ -26,8 +26,8 @@ export async function EventCard({ event }: { event: AssociationEvent }) {
   );
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-[0_1px_3px_rgba(26,39,68,0.06)]">
-      <div className="relative aspect-[16/10]">
+    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-[0_1px_3px_rgba(26,39,68,0.06)]">
+      <div className="relative aspect-16/10">
         {event.image ? (
           <Image
             src={event.image}
@@ -37,24 +37,24 @@ export async function EventCard({ event }: { event: AssociationEvent }) {
             sizes="(max-width: 768px) 100vw, 33vw"
           />
         ) : (
-          <div className="h-full w-full bg-[var(--navy)]" />
+          <div className="h-full w-full bg-navy" />
         )}
         <div className="absolute left-3 top-3 rounded-md bg-white px-2.5 py-1.5 text-center shadow-sm">
-          <p className="font-serif text-lg font-bold leading-none text-[var(--navy)]">{day}</p>
-          <p className="mt-0.5 text-[10px] font-semibold tracking-wide text-[var(--muted)]">
+          <p className="font-serif text-lg font-bold leading-none text-navy">{day}</p>
+          <p className="mt-0.5 text-[10px] font-semibold tracking-wide text-muted">
             {monthYear}
           </p>
         </div>
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <span className="w-fit rounded-full bg-[var(--badge-blue)] px-2.5 py-1 text-xs font-medium text-[var(--badge-blue-text)]">
+        <span className="w-fit rounded-full bg-badge-blue px-2.5 py-1 text-xs font-medium text-badge-blue-text">
           {dict.category[eventCategoryKey[event.category]]}
         </span>
-        <h3 className="mt-3 font-serif text-lg font-bold leading-snug text-[var(--navy)]">
+        <h3 className="mt-3 font-serif text-lg font-bold leading-snug text-navy">
           {title}
         </h3>
-        <div className="mt-3 space-y-1.5 text-sm text-[var(--muted)]">
+        <div className="mt-3 space-y-1.5 text-sm text-muted">
           <p className="inline-flex items-center gap-2">
             <CalendarIcon />
             {formatDate(event.startsAt)}
@@ -64,12 +64,12 @@ export async function EventCard({ event }: { event: AssociationEvent }) {
             {event.venue}
           </p>
         </div>
-        <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-[var(--muted)]">
+        <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-muted">
           {description}
         </p>
         <Link
           href="/events"
-          className="mt-5 inline-flex w-fit rounded-lg border border-[var(--border)] px-3.5 py-2 text-sm font-medium text-[var(--navy)] transition hover:border-[var(--gold)]"
+          className="mt-5 inline-flex w-fit rounded-lg border border-border px-3.5 py-2 text-sm font-medium text-navy transition hover:border-gold"
         >
           {dict.copy.viewDetails}
         </Link>

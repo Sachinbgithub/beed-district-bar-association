@@ -1,29 +1,63 @@
 "use client";
 
 import { useActionState } from "react";
-import { createNoticeAction, type ActionState } from "@/app/actions/admin";
-import { fieldClass, primaryButtonClass } from "@/components/admin/admin-ui";
+import {
+  createNoticeAction,
+  updateNoticeAction,
+  type ActionState,
+} from "@/app/actions/admin";
+import {
+  FieldLabel,
+  adminCheckClass,
+  adminFormActionsClass,
+  adminFormClass,
+  adminFormGridClass,
+  adminFormSpanFull,
+  adminFormSpanTwo,
+  fieldClass,
+  primaryButtonClass,
+} from "@/components/admin/admin-ui";
 
 const initial: ActionState = {};
 
-export function NoticeForm() {
-  const [state, action, pending] = useActionState(createNoticeAction, initial);
+export type NoticeFormDefaults = {
+  id: string;
+  title: string;
+  body: string;
+  category: string;
+  pdfFileName?: string | null;
+  isPublished?: boolean;
+};
+
+export function NoticeForm({ defaults }: { defaults?: NoticeFormDefaults }) {
+  const actionFn = defaults?.id ? updateNoticeAction : createNoticeAction;
+  const [state, action, pending] = useActionState(actionFn, initial);
+  const editing = Boolean(defaults?.id);
 
   return (
-    <form action={action} className="max-w-2xl border border-[var(--border)] bg-white">
-      <div className="border-b border-[var(--border)] px-4 py-3 sm:px-5">
-        <h2 className="font-serif text-lg text-[var(--navy)]">Create notice</h2>
-      </div>
-      <div className="grid gap-4 p-4 sm:p-5">
-        <input name="title" placeholder="Title" required className={fieldClass} />
-        <textarea
-          name="body"
-          placeholder="Body"
-          required
-          className={`${fieldClass} min-h-32`}
-        />
-        <div className="grid gap-4 sm:grid-cols-2">
-          <select name="category" defaultValue="General" className={fieldClass}>
+    <form key={defaults?.id ?? "create"} action={action} className={adminFormClass}>
+      {editing ? <input type="hidden" name="id" value={defaults!.id} /> : null}
+
+      <div className={adminFormGridClass}>
+        <div className={`grid gap-1.5 ${adminFormSpanTwo}`}>
+          <FieldLabel htmlFor="notice-title">Title</FieldLabel>
+          <input
+            id="notice-title"
+            name="title"
+            placeholder="e.g. Court Sitting List — November"
+            required
+            defaultValue={defaults?.title}
+            className={fieldClass}
+          />
+        </div>
+        <div className="grid gap-1.5">
+          <FieldLabel htmlFor="notice-category">Category</FieldLabel>
+          <select
+            id="notice-category"
+            name="category"
+            defaultValue={defaults?.category ?? "General"}
+            className={fieldClass}
+          >
             <option>Circular</option>
             <option>Office Order</option>
             <option>Election</option>
@@ -31,21 +65,54 @@ export function NoticeForm() {
             <option>General</option>
             <option>Meeting</option>
           </select>
+        </div>
+
+        <div className={`grid gap-1.5 ${adminFormSpanFull}`}>
+          <FieldLabel htmlFor="notice-body">Body</FieldLabel>
+          <textarea
+            id="notice-body"
+            name="body"
+            placeholder="Full notice text"
+            required
+            defaultValue={defaults?.body}
+            className={`${fieldClass} min-h-36`}
+          />
+        </div>
+
+        <div className={`grid gap-1.5 ${adminFormSpanTwo}`}>
+          <FieldLabel htmlFor="notice-pdf">PDF file name</FieldLabel>
           <input
+            id="notice-pdf"
             name="pdfFileName"
-            placeholder="PDF file name (optional)"
+            placeholder="Sitting-List.pdf"
+            defaultValue={defaults?.pdfFileName ?? ""}
             className={fieldClass}
           />
         </div>
-        <label className="flex min-h-11 items-center gap-3 text-sm text-[var(--navy)]">
-          <input type="checkbox" name="publish" className="size-4" />
-          Publish now and email active members
-        </label>
-        {state.error ? <p className="text-sm text-[#6b2d22]">{state.error}</p> : null}
-        {state.success ? <p className="text-sm text-[#1c4532]">{state.success}</p> : null}
-        <button type="submit" disabled={pending} className={primaryButtonClass}>
-          {pending ? "Saving…" : "Save notice"}
-        </button>
+        <div className="flex items-end">
+          <label className={`${adminCheckClass} w-full`}>
+            <input
+              type="checkbox"
+              name="publish"
+              defaultChecked={defaults?.isPublished}
+              className="size-4 accent-navy"
+            />
+            Publish now
+          </label>
+        </div>
+
+        {state.error ? (
+          <p className={`text-sm text-[#6b2d22] ${adminFormSpanFull}`}>{state.error}</p>
+        ) : null}
+        {state.success ? (
+          <p className={`text-sm text-[#1c4532] ${adminFormSpanFull}`}>{state.success}</p>
+        ) : null}
+
+        <div className={adminFormActionsClass}>
+          <button type="submit" disabled={pending} className={primaryButtonClass}>
+            {pending ? "Saving…" : editing ? "Update notice" : "Save notice"}
+          </button>
+        </div>
       </div>
     </form>
   );

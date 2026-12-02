@@ -55,7 +55,7 @@ export function AccountMenu({
     <div ref={rootRef} className="relative min-[980px]:hidden">
       <button
         type="button"
-        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--gold)] text-[var(--gold)]"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold text-gold"
         aria-expanded={open}
         aria-haspopup="menu"
         aria-controls={menuId}
@@ -68,9 +68,9 @@ export function AccountMenu({
         <div
           id={menuId}
           role="menu"
-          className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-56 border border-[var(--border)] bg-[var(--cream)] p-3 text-[var(--navy)] shadow-lg"
+          className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-56 border border-border bg-cream p-3 text-navy shadow-lg"
         >
-          <p className="px-1 text-[11px] font-medium tracking-[0.14em] text-[var(--muted)] uppercase">
+          <p className="px-1 text-[11px] font-medium tracking-[0.14em] text-muted uppercase">
             {languageLabel}
           </p>
           <form action={setLocaleAction} className="mt-2 grid grid-cols-3 gap-1">
@@ -82,8 +82,8 @@ export function AccountMenu({
                 value={option.value}
                 className={`min-h-11 rounded-sm text-sm ${
                   locale === option.value
-                    ? "bg-[var(--navy)] text-[var(--cream)]"
-                    : "border border-[var(--border)] bg-white text-[var(--navy)]"
+                    ? "bg-navy text-cream"
+                    : "border border-border bg-white text-navy"
                 }`}
               >
                 {option.label}
@@ -94,7 +94,7 @@ export function AccountMenu({
             <Link
               href={accountHref}
               role="menuitem"
-              className="mt-3 flex min-h-11 items-center rounded-sm border border-[var(--border)] bg-white px-3 text-sm font-medium"
+              className="mt-3 flex min-h-11 items-center rounded-sm border border-border bg-white px-3 text-sm font-medium"
               onClick={() => setOpen(false)}
             >
               {accountLabel}
@@ -104,7 +104,7 @@ export function AccountMenu({
             <Link
               href={loginHref}
               role="menuitem"
-              className="mt-3 flex min-h-11 items-center justify-center rounded-sm bg-[var(--gold)] px-3 text-sm font-semibold text-[var(--navy-deep)]"
+              className="mt-3 flex min-h-11 items-center justify-center rounded-sm bg-gold px-3 text-sm font-semibold text-navy-deep"
               onClick={() => setOpen(false)}
             >
               {loginLabel}
@@ -115,7 +115,7 @@ export function AccountMenu({
               <button
                 type="submit"
                 role="menuitem"
-                className="flex min-h-11 w-full items-center justify-center rounded-sm bg-[var(--navy)] px-3 text-sm font-semibold text-[var(--cream)]"
+                className="flex min-h-11 w-full items-center justify-center rounded-sm bg-navy px-3 text-sm font-semibold text-cream"
               >
                 {signOutLabel}
               </button>

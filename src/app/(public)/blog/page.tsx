@@ -1,48 +1,60 @@
-import Link from "next/link";
+import { BlogPostCard } from "@/components/features/blog/blog-post-card";
 import { Container } from "@/components/layout/container";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { getDictionary } from "@/i18n/dictionaries";
-import { formatDate } from "@/lib/format";
-import { formatMessage, getLocale, pickLocalized } from "@/lib/locale";
+import { getLocale } from "@/lib/locale";
 import { getPublishedPosts } from "@/services/blog";
 
 export default async function BlogPage() {
   const locale = await getLocale();
   const dict = getDictionary(locale);
   const posts = await getPublishedPosts();
+  const [featured, ...rest] = posts;
 
   return (
-    <Container className="py-10">
-      <SectionHeading title={dict.copy.blogPageTitle} description={dict.copy.blogPageDescription} />
-      <div className="grid gap-5 md:grid-cols-2">
-        {posts.map((post) => {
-          const title = pickLocalized(locale, post.title, post.titleMr, post.titleHi);
-          const body = pickLocalized(locale, post.body, post.bodyMr, post.bodyHi);
-          return (
-          <article
-            key={post.id}
-            className="rounded-2xl border border-[var(--border)] bg-white p-5 shadow-[0_1px_3px_rgba(26,39,68,0.06)]"
-          >
-            <p className="text-xs text-[var(--muted)]">
-              {post.publishedAt ? formatDate(post.publishedAt.toISOString()) : ""}
-            </p>
-            <h2 className="mt-2 font-serif text-xl font-bold text-[var(--navy)]">{title}</h2>
-            <p className="mt-3 line-clamp-3 text-sm text-[var(--muted)]">{body}</p>
-            <div className="mt-4 flex items-center justify-between gap-3 text-sm">
-              <span className="text-[var(--muted)]">
-                {formatMessage(dict.copy.likesComments, {
-                  likes: post._count.likes,
-                  comments: post._count.comments,
-                })}
-              </span>
-              <Link href={`/blog/${post.slug}`} className="font-medium text-[var(--navy)] underline">
-                {dict.common.readMore}
-              </Link>
-            </div>
-          </article>
-          );
-        })}
+    <div className="bg-[#f3f1ec]">
+      <div className="border-b border-border bg-navy-deep text-cream">
+        <Container className="py-10 sm:py-12">
+          <p className="text-[11px] font-semibold tracking-[0.18em] text-gold uppercase">
+            Beed District Bar Association
+          </p>
+          <h1 className="mt-3 font-serif text-3xl tracking-tight sm:text-4xl">
+            {dict.copy.blogPageTitle}
+          </h1>
+          <div className="mt-4 h-px w-14 bg-gold" />
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-cream/80 sm:text-base">
+            {dict.copy.blogPageDescription}
+          </p>
+        </Container>
       </div>
-    </Container>
+
+      <Container className="space-y-6 py-10 sm:py-12">
+        {posts.length === 0 ? (
+          <div className="border border-border bg-white px-6 py-14 text-center">
+            <p className="font-serif text-xl text-navy">No posts published yet</p>
+            <p className="mt-2 text-sm text-muted">
+              Circular notes and member updates will appear here.
+            </p>
+          </div>
+        ) : (
+          <>
+            {featured ? <BlogPostCard post={featured} featured /> : null}
+
+            {rest.length > 0 ? (
+              <section className="space-y-4">
+                <div>
+                  <h2 className="font-serif text-xl text-navy">Earlier posts</h2>
+                  <div className="mt-2 h-px w-12 bg-gold" />
+                </div>
+                <div className="grid gap-4">
+                  {rest.map((post) => (
+                    <BlogPostCard key={post.id} post={post} />
+                  ))}
+                </div>
+              </section>
+            ) : null}
+          </>
+        )}
+      </Container>
+    </div>
   );
 }

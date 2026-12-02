@@ -6,7 +6,7 @@ export const achievements: Achievement[] = [
     category: "Competition",
     title: "State Moot Court Cup Won by BDBA Team",
     description:
-      "The Association's moot team won the inter-district State Moot Court Cup held at Aurangabad, defeating 16 district teams. (DEMO ACHIEVEMENT — fictional content.)",
+      "The Association's moot team won the inter-district State Moot Court Cup held at Aurangabad, defeating 16 district teams.",
   },
   {
     id: "a-2",

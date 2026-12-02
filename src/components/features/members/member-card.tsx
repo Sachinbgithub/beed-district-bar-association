@@ -12,7 +12,7 @@ const accents: Record<Member["accent"], string> = {
 
 export function MemberCard({ member }: { member: Member }) {
   return (
-    <article className="flex h-full flex-col rounded-2xl border border-[var(--border)] bg-white p-5 shadow-[0_1px_3px_rgba(26,39,68,0.06)]">
+    <article className="flex h-full flex-col rounded-2xl border border-border bg-white p-5 shadow-[0_1px_3px_rgba(26,39,68,0.06)]">
       <div className="flex items-start gap-3">
         <div
           className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-sm font-bold ${accents[member.accent]}`}
@@ -20,23 +20,23 @@ export function MemberCard({ member }: { member: Member }) {
           {member.initials}
         </div>
         <div className="min-w-0">
-          <h3 className="font-serif text-base font-bold leading-snug text-[var(--navy)]">
+          <h3 className="font-serif text-base font-bold leading-snug text-navy">
             {member.fullName}
           </h3>
-          <p className="mt-1 text-xs text-[var(--muted)]">Enrl. No. {member.enrollmentNo}</p>
+          <p className="mt-1 text-xs text-muted">Enrl. No. {member.enrollmentNo}</p>
         </div>
       </div>
 
-      <span className="mt-4 w-fit rounded-full bg-[var(--badge-blue)] px-2.5 py-1 text-xs font-medium text-[var(--badge-blue-text)]">
+      <span className="mt-4 w-fit rounded-full bg-badge-blue px-2.5 py-1 text-xs font-medium text-badge-blue-text">
         {member.category}
       </span>
-      <p className="mt-3 text-sm text-[var(--navy)]/80">{member.specialization}</p>
+      <p className="mt-3 text-sm text-navy/80">{member.specialization}</p>
 
       <div className="mt-auto flex items-center justify-between gap-3 pt-5">
-        <p className="text-xs text-[var(--muted)]">Since {member.yearOfEnrollment}</p>
+        <p className="text-xs text-muted">Since {member.yearOfEnrollment}</p>
         <Link
           href={`/members/${member.id}`}
-          className="rounded-lg border border-[var(--border)] px-3 py-1.5 text-sm font-medium text-[var(--navy)] transition hover:border-[var(--gold)]"
+          className="rounded-lg border border-border px-3 py-1.5 text-sm font-medium text-navy transition hover:border-gold"
         >
           View Profile
         </Link>

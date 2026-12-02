@@ -18,7 +18,7 @@ export function LocaleSwitcher({ locale }: { locale: AppLocale }) {
           value={option.value}
           className={`rounded px-2 py-1 ${
             locale === option.value
-              ? "bg-[var(--gold)] text-[var(--navy-deep)]"
+              ? "bg-gold text-navy-deep"
               : "text-white/80 hover:bg-white/10"
           }`}
         >

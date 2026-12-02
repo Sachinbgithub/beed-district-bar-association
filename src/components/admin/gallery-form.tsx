@@ -20,7 +20,7 @@ export function GalleryForm() {
   const [state, action, pending] = useActionState(uploadGalleryAction, initial);
 
   return (
-    <form action={action} encType="multipart/form-data" className={adminFormClass}>
+    <form action={action} className={adminFormClass}>
       <div className={adminFormGridClass}>
         <div className={`grid gap-1.5 ${adminFormSpanTwo}`}>
           <FieldLabel htmlFor="gallery-title">Title</FieldLabel>
